@@ -1,18 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
+const INTERACTIVE_SELECTOR = [
+  "a[href]",
+  "button:not(:disabled)",
+  "input:not(:disabled)",
+  "select:not(:disabled)",
+  "textarea:not(:disabled)",
+  "summary",
+  "label[for]",
+  '[role="button"]',
+  '[role="link"]',
+  "[data-cursor]",
+].join(", ");
 
 export default function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    setEnabled(window.matchMedia("(pointer: fine)").matches);
-  }, []);
-
-  useEffect(() => {
-    if (!enabled) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     const dot = dotRef.current!;
     const ring = ringRef.current!;
     let x = -100;
@@ -23,7 +31,15 @@ export default function Cursor() {
     let targetScale = 1;
     let pressed = false;
     let visible = false;
+    let activeTarget: Element | null = null;
+    let arrowAngle = 0;
     let raf = 0;
+
+    const setInteractiveTarget = (target: Element | null) => {
+      activeTarget = target;
+      targetScale = target ? 2.4 : 1;
+      dot.classList.toggle("cursor-dot--interactive", Boolean(target));
+    };
 
     const onMove = (e: MouseEvent) => {
       x = e.clientX;
@@ -36,9 +52,15 @@ export default function Cursor() {
         ring.style.opacity = "1";
       }
       const interactive = (e.target as Element | null)?.closest?.(
-        "a, button, [data-cursor]",
-      );
-      targetScale = interactive ? 2.4 : 1;
+        INTERACTIVE_SELECTOR,
+      ) ?? null;
+      setInteractiveTarget(interactive);
+    };
+    const onScroll = () => {
+      const interactive = document
+        .elementFromPoint(x, y)
+        ?.closest(INTERACTIVE_SELECTOR) ?? null;
+      setInteractiveTarget(interactive);
     };
     const onDown = () => (pressed = true);
     const onUp = () => (pressed = false);
@@ -46,9 +68,23 @@ export default function Cursor() {
       visible = false;
       dot.style.opacity = "0";
       ring.style.opacity = "0";
+      setInteractiveTarget(null);
     };
 
     const loop = () => {
+      if (activeTarget) {
+        const rect = activeTarget.getBoundingClientRect();
+        const dx = rect.left + rect.width / 2 - x;
+        const dy = rect.top + rect.height / 2 - y;
+
+        if (Math.hypot(dx, dy) > 0.5) {
+          const rawAngle = (Math.atan2(dy, dx) * 180) / Math.PI + 45;
+          arrowAngle =
+            rawAngle + Math.round((arrowAngle - rawAngle) / 360) * 360;
+          dot.style.setProperty("--cursor-arrow-angle", `${arrowAngle}deg`);
+        }
+      }
+
       ringX += (x - ringX) * 0.16;
       ringY += (y - ringY) * 0.16;
       scale += ((pressed ? targetScale * 0.75 : targetScale) - scale) * 0.18;
@@ -60,6 +96,10 @@ export default function Cursor() {
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
+    document.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
     document.documentElement.addEventListener("mouseleave", onLeave);
     raf = requestAnimationFrame(loop);
     return () => {
@@ -67,14 +107,25 @@ export default function Cursor() {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
+      document.removeEventListener("scroll", onScroll, { capture: true });
       document.documentElement.removeEventListener("mouseleave", onLeave);
     };
-  }, [enabled]);
+  }, []);
 
-  if (!enabled) return null;
   return (
     <div aria-hidden>
-      <div ref={dotRef} className="cursor-dot" />
+      <div ref={dotRef} className="cursor-dot">
+        <span className="cursor-dot-core" />
+        <span className="cursor-arrow-direction">
+          <svg className="cursor-arrow" viewBox="0 0 24 24" fill="none">
+            <path
+              className="cursor-arrow-line"
+              d="M5.5 18.5 18.5 5.5M9 5.5h9.5V15"
+              pathLength="1"
+            />
+          </svg>
+        </span>
+      </div>
       <div ref={ringRef} className="cursor-ring" />
     </div>
   );

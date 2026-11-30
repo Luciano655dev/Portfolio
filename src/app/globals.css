@@ -80,7 +80,10 @@ body::after {
 @media (pointer: fine) {
   body,
   a,
-  button {
+  button,
+  input,
+  select,
+  textarea {
     cursor: none;
   }
 }
@@ -97,10 +100,70 @@ body::after {
 }
 
 .cursor-dot {
+  z-index: 101;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+.cursor-dot-core {
   width: 6px;
   height: 6px;
+  border-radius: 50%;
   background: var(--accent);
-  transition: opacity 0.3s;
+  transition:
+    opacity 100ms ease-in,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursor-arrow-direction {
+  position: absolute;
+  inset: 3px;
+  width: 18px;
+  height: 18px;
+  transform: rotate(var(--cursor-arrow-angle, 0deg));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.cursor-arrow {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.65) translate(-1px, 1px);
+  transform-origin: center;
+  transition:
+    opacity 100ms ease-out,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursor-arrow-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  transition: stroke-dashoffset 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursor-dot--interactive .cursor-dot-core {
+  opacity: 0;
+  transform: scale(2.4);
+}
+
+.cursor-dot--interactive .cursor-arrow {
+  opacity: 1;
+  transform: scale(1) translate(0, 0);
+  transition-delay: 30ms;
+}
+
+.cursor-dot--interactive .cursor-arrow-line {
+  stroke-dashoffset: 0;
+  transition-delay: 30ms;
 }
 
 .cursor-ring {
@@ -108,6 +171,7 @@ body::after {
   height: 36px;
   border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
   transition: opacity 0.3s;
+  will-change: transform;
 }
 
 /* ── Scroll-in reveals, driven by the <Reveal> component ───── */
@@ -258,6 +322,58 @@ body::after {
   }
 }
 
+/* ── Contact form completion ───────────────────────────────── */
+.contact-form--exit {
+  pointer-events: none;
+  animation: contact-form-exit 220ms ease-in forwards;
+}
+
+.contact-success {
+  animation: contact-success-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-success-rule {
+  display: block;
+  width: 4rem;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: center;
+  animation: contact-success-rule 420ms cubic-bezier(0.16, 1, 0.3, 1) 100ms
+    both;
+}
+
+@keyframes contact-form-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+    filter: blur(8px);
+  }
+}
+
+@keyframes contact-success-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes contact-success-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
 /* ── Reduced motion ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -284,6 +400,16 @@ body::after {
     animation: none;
   }
   .timeline-dot {
+    animation: none;
+  }
+  .cursor-dot-core,
+  .cursor-arrow,
+  .cursor-arrow-line {
+    transition: none;
+  }
+  .contact-form--exit,
+  .contact-success,
+  .contact-success-rule {
     animation: none;
   }
 }

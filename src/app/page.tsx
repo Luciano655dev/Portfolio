@@ -226,17 +226,6 @@ function MonoLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ExternalArrow() {
-  return (
-    <span
-      aria-hidden
-      className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-    >
-      ↗
-    </span>
-  );
-}
-
 function RepoCard({ repo }: { repo: Repo }) {
   return (
     <article className="group relative flex h-full flex-col justify-between gap-6 border border-line bg-surface/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-muted/60 hover:bg-surface">
@@ -252,7 +241,6 @@ function RepoCard({ repo }: { repo: Repo }) {
               {repo.name}
             </a>
           </h3>
-          <ExternalArrow />
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           {repo.description}
@@ -281,7 +269,7 @@ function RepoCard({ repo }: { repo: Repo }) {
             rel="noopener noreferrer"
             className="link-underline relative z-10 text-accent"
           >
-            Live ↗
+            Live
           </a>
         )}
       </div>
@@ -317,50 +305,6 @@ export default async function Home() {
 
   return (
     <main className="page-intro mx-auto w-full max-w-5xl px-6 sm:px-10">
-      {/* ── Nav ─────────────────────────────────────────────── */}
-      <header className="intro-fade flex items-center justify-between py-8">
-        <a href="#top" className="link-reset font-mono text-sm tracking-tight">
-          LM<span className="text-accent">.</span>
-        </a>
-        <nav className="flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-muted">
-          <a
-            href="#work"
-            className="link-underline text-muted transition-colors hover:text-foreground"
-          >
-            Work
-          </a>
-          <a
-            href="#timeline"
-            className="link-underline hidden text-muted transition-colors hover:text-foreground sm:inline"
-          >
-            Timeline
-          </a>
-          <a
-            href="#about"
-            className="link-underline text-muted transition-colors hover:text-foreground"
-          >
-            About
-          </a>
-          <a
-            href="#contact"
-            className="link-underline text-muted transition-colors hover:text-foreground"
-          >
-            Contact
-          </a>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline hidden text-muted transition-colors hover:text-foreground sm:inline"
-          >
-            GitHub ↗
-          </a>
-          <CTA href={`mailto:${EMAIL}`} size="sm">
-            Get in touch
-          </CTA>
-        </nav>
-      </header>
-
       {/* ── Hero ────────────────────────────────────────────── */}
       <section id="top" className="flex min-h-[82svh] flex-col justify-center">
         <Reveal effect="blur">
@@ -405,7 +349,7 @@ export default async function Home() {
         </Reveal>
         <Reveal delay={460}>
           <div className="mt-10 flex flex-wrap items-center gap-6 font-mono text-sm">
-            <CTA href={`mailto:${EMAIL}`} size="lg">
+            <CTA href="/contact" size="lg">
               Get in touch
             </CTA>
             <a
@@ -414,7 +358,7 @@ export default async function Home() {
               rel="noopener noreferrer"
               className="group link-underline text-muted transition-colors hover:text-foreground"
             >
-              GitHub <ExternalArrow />
+              GitHub
             </a>
             <span className="text-muted">
               Orlando, FL — <LocalTime /> local
@@ -558,14 +502,11 @@ export default async function Home() {
                         rel="noopener noreferrer"
                         className="link-underline text-muted transition-colors hover:text-accent"
                       >
-                        {link.label} ↗
+                        {link.label}
                       </a>
                     ))}
                   </div>
                 </div>
-                <span className="justify-self-start font-mono text-xl text-muted transition-colors duration-300 group-hover:text-accent sm:justify-self-end">
-                  <ExternalArrow />
-                </span>
               </article>
             </Reveal>
           ))}
@@ -577,7 +518,7 @@ export default async function Home() {
             accent="Yours could be next."
             note="Bring the idea and I'll handle design, frontend, backend and shipping it."
             action="Start a project"
-            href={`mailto:${EMAIL}?subject=Project%20enquiry`}
+            href="/contact"
           />
         </Reveal>
       </section>
@@ -599,7 +540,7 @@ export default async function Home() {
               rel="noopener noreferrer"
               className="group link-underline font-mono text-sm text-muted transition-colors hover:text-foreground"
             >
-              All {profile.publicRepos} repositories <ExternalArrow />
+              All {profile.publicRepos} repositories
             </a>
           </div>
           <p className="mt-3 font-mono text-xs uppercase tracking-widest text-muted">
@@ -659,7 +600,7 @@ export default async function Home() {
 
       {/* ── About ───────────────────────────────────────────── */}
       <section id="about" className="border-t border-line py-24 sm:py-32">
-        <div className="grid gap-12 sm:grid-cols-[1fr_2fr]">
+        <div className="grid gap-8 md:grid-cols-[clamp(7rem,16vw,10rem)_minmax(0,1fr)] md:gap-10 lg:gap-12">
           <Reveal effect="left">
             <MonoLabel>04 — About</MonoLabel>
           </Reveal>
@@ -721,7 +662,7 @@ export default async function Home() {
             </h2>
           </Parallax>
           <div className="mt-12">
-            <CTA href={`mailto:${EMAIL}`} size="lg">
+            <CTA href="/contact" size="lg">
               Get in touch
             </CTA>
           </div>
@@ -754,7 +695,7 @@ export default async function Home() {
             href="#top"
             className="link-underline text-muted transition-colors hover:text-foreground"
           >
-            Back to top ↑
+            Back to top
           </a>
         </span>
       </footer>

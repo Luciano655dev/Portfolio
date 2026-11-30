@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import Magnetic from "@/components/Magnetic";
 
@@ -30,18 +31,12 @@ export default function CTA({
 }) {
   return (
     <Magnetic className={`inline-block ${className}`}>
-      <a
+      <Link
         href={href}
-        className={`link-reset group inline-flex items-center gap-3 font-mono font-medium uppercase tracking-widest transition-all duration-300 ${SIZES[size]} ${VARIANTS[variant]}`}
+        className={`link-reset inline-flex items-center font-mono font-medium uppercase tracking-widest transition-all duration-300 ${SIZES[size]} ${VARIANTS[variant]}`}
       >
         {children}
-        <span
-          aria-hidden
-          className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-        >
-          ↗
-        </span>
-      </a>
+      </Link>
     </Magnetic>
   );
 }
