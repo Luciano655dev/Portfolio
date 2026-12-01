@@ -14,6 +14,8 @@ const INTERACTIVE_SELECTOR = [
   '[role="link"]',
   "[data-cursor]",
 ].join(", ");
+const ARROW_SELECTOR = "[data-cursor-arrow]";
+const ARROW_CONTAINER_SELECTOR = "[data-cursor-arrow-container]";
 
 export default function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -31,14 +33,19 @@ export default function Cursor() {
     let targetScale = 1;
     let pressed = false;
     let visible = false;
-    let activeTarget: Element | null = null;
+    let activeArrowTarget: Element | null = null;
     let arrowAngle = 0;
     let raf = 0;
 
     const setInteractiveTarget = (target: Element | null) => {
-      activeTarget = target;
       targetScale = target ? 2.4 : 1;
-      dot.classList.toggle("cursor-dot--interactive", Boolean(target));
+      activeArrowTarget = target?.matches(ARROW_SELECTOR)
+        ? target.closest(ARROW_CONTAINER_SELECTOR) ?? target
+        : null;
+      dot.classList.toggle(
+        "cursor-dot--interactive",
+        Boolean(activeArrowTarget),
+      );
     };
 
     const onMove = (e: MouseEvent) => {
@@ -72,8 +79,8 @@ export default function Cursor() {
     };
 
     const loop = () => {
-      if (activeTarget) {
-        const rect = activeTarget.getBoundingClientRect();
+      if (activeArrowTarget) {
+        const rect = activeArrowTarget.getBoundingClientRect();
         const dx = rect.left + rect.width / 2 - x;
         const dy = rect.top + rect.height / 2 - y;
 

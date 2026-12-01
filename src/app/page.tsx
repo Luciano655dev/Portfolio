@@ -228,11 +228,15 @@ function MonoLabel({ children }: { children: React.ReactNode }) {
 
 function RepoCard({ repo }: { repo: Repo }) {
   return (
-    <article className="group relative flex h-full flex-col justify-between gap-6 border border-line bg-surface/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-muted/60 hover:bg-surface">
+    <article
+      data-cursor-arrow-container
+      className="group relative flex h-full flex-col justify-between gap-6 border border-line bg-surface/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-muted/60 hover:bg-surface"
+    >
       <div>
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-lg font-medium break-words">
             <a
+              data-cursor-arrow
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -451,7 +455,10 @@ export default async function Home() {
               delay={i * 100}
               effect={i % 2 === 0 ? "left" : "right"}
             >
-              <article className="group relative grid gap-4 border-t border-line py-10 transition-colors duration-300 last:border-b hover:bg-surface/60 sm:grid-cols-[auto_1fr_auto] sm:gap-10">
+              <article
+                data-cursor-arrow-container
+                className="group relative grid gap-4 border-t border-line py-10 transition-colors duration-300 last:border-b hover:bg-surface/60 sm:grid-cols-[auto_1fr_auto] sm:gap-10"
+              >
                 <span className="font-mono text-sm text-muted transition-colors duration-300 group-hover:text-accent">
                   0{i + 1}
                 </span>
@@ -467,6 +474,7 @@ export default async function Home() {
                     <div>
                       <h3 className="text-2xl font-medium tracking-tight sm:text-3xl">
                         <a
+                          data-cursor-arrow
                           href={project.links[0].url}
                           target="_blank"
                           rel="noopener noreferrer"

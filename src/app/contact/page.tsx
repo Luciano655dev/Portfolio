@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="page-intro flex w-full flex-1 items-center justify-center px-6 py-10 sm:px-10 sm:py-16">
-      <div className="w-full max-w-2xl">
+    <main className="page-intro mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-6 py-10 sm:px-10 sm:py-16">
+      <div className="w-full">
         <section className="border border-line bg-surface/40 p-6 sm:p-10">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             Contact
