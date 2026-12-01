@@ -15,7 +15,6 @@ const INTERACTIVE_SELECTOR = [
   "[data-cursor]",
 ].join(", ");
 const ARROW_SELECTOR = "[data-cursor-arrow]";
-const ARROW_CONTAINER_SELECTOR = "[data-cursor-arrow-container]";
 
 export default function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -40,7 +39,7 @@ export default function Cursor() {
     const setInteractiveTarget = (target: Element | null) => {
       targetScale = target ? 2.4 : 1;
       activeArrowTarget = target?.matches(ARROW_SELECTOR)
-        ? target.closest(ARROW_CONTAINER_SELECTOR) ?? target
+        ? target
         : null;
       dot.classList.toggle(
         "cursor-dot--interactive",
