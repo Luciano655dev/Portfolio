@@ -29,7 +29,7 @@ export interface Repo {
 const FALLBACK_PROFILE: Profile = {
   name: "Luciano Menezes",
   bio: "Fullstack dev",
-  location: "Orlando, Florida",
+  location: "João Pessoa, Brazil",
   avatarUrl: "https://avatars.githubusercontent.com/u/83819836?v=4",
   publicRepos: 42,
   followers: 101,
@@ -142,7 +142,8 @@ export async function getProfile(): Promise<Profile> {
   return {
     name: (data.name as string) ?? FALLBACK_PROFILE.name,
     bio: (data.bio as string) ?? FALLBACK_PROFILE.bio,
-    location: (data.location as string) ?? FALLBACK_PROFILE.location,
+    // Keep the portfolio location authoritative even if the GitHub profile is stale.
+    location: FALLBACK_PROFILE.location,
     avatarUrl: (data.avatar_url as string) ?? FALLBACK_PROFILE.avatarUrl,
     publicRepos: (data.public_repos as number) ?? FALLBACK_PROFILE.publicRepos,
     followers: (data.followers as number) ?? FALLBACK_PROFILE.followers,

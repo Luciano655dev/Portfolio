@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://luciano655dev.netlify.app"),
   title: "Luciano Menezes — Fullstack Developer",
   description:
-    "Fullstack developer in Orlando, Florida, building real products from scratch — Daykeeper, HobbyASAP, OneMoreGood and more.",
+    "Fullstack developer from João Pessoa, Brazil, building real products from scratch — Daykeeper, HobbyASAP, OneMoreGood and more.",
   openGraph: {
     title: "Luciano Menezes — Fullstack Developer",
     description:
-      "Fullstack developer building real products from scratch. TypeScript, React, Next.js, Node, Python.",
+      "Fullstack developer from João Pessoa, Brazil, building real products from scratch. TypeScript, React, Next.js, Node and Python.",
     url: "https://luciano655dev.netlify.app",
     siteName: "Luciano Menezes",
     type: "website",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Luciano Menezes — Fullstack Developer",
     description:
-      "Fullstack developer building real products from scratch. TypeScript, React, Next.js, Node, Python.",
+      "Fullstack developer from João Pessoa, Brazil, building real products from scratch. TypeScript, React, Next.js, Node and Python.",
     creator: "@luciano655dev",
     images: [
       {

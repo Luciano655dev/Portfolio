@@ -98,7 +98,7 @@ const TIMELINE = [
     year: "2024",
     title: "Building Daykeeper",
     description:
-      "Started creating Daykeeper from scratch — my most complex project to date — after relocating to Orlando, Florida.",
+      "Started creating Daykeeper from scratch — my most complex project to date — while based in João Pessoa, Brazil.",
   },
   {
     year: "2025–2026",
@@ -362,7 +362,7 @@ export default async function Home() {
               GitHub
             </a>
             <span className="text-muted">
-              Orlando, FL — <LocalTime /> local
+              João Pessoa, Brazil — <LocalTime /> local
             </span>
           </div>
         </Reveal>
@@ -609,7 +609,7 @@ export default async function Home() {
           <div>
             <Reveal effect="blur">
               <p className="text-2xl leading-snug tracking-tight sm:text-3xl">
-                I&apos;m a full-stack developer based in Orlando, Florida,
+                I&apos;m a full-stack developer from João Pessoa, Brazil,
                 building products that turn ideas into{" "}
                 <em className="font-serif italic text-accent">
                   useful, real-world software.
